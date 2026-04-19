@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npx vite:*)",
+      "Bash(curl -sI http://localhost:5199/map/apron-map.jpg)",
+      "Read(//c/Users/user/Desktop/**)",
+      "Bash(head -943 src/pages/Database.jsx)",
+      "Bash(tail -n +1188 src/pages/Database.jsx)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

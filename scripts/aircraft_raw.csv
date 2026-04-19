@@ -1,0 +1,440 @@
+Iata Code,Icao Code,Description,Aircraft Category,Class,Wingspan,Length,Active
+7M8,B38M,Boeing B737/800 MAX,A,C,36,39,Yes
+CCJ,CRJ2,Bombardier CL-600-2B19 Challenger 850,J,B,21,26,Yes
+AW,A189,AgustaWestland A189,H,A,14,18,Yes
+DW2,DW20,BELMONT DW200,P,A,9,7,Yes
+E39,E390,"Embraer C-390 Millennium",M,C,35,35,Yes
+DV2,DV20,Diamond DA20 Katana,A,A,11,7,Yes
+CRJ,C705,Bombardier CRJ-705,J,C,25,36,Yes
+C25,C25M,Cessna Citation M2,A,A,14,13,Yes
+FA6,FA6X,Dassault Falcon 6X,J,C,26,26,Yes
+GA7,GA7C,Gulfstream American GA-7 Cougar,J,A,11,9,Yes
+S24,SU24,Military aircraft,M,B,18,23,Yes
+R44,R44,Robinson R44,H,A,10,12,Yes
+G20,G200,Gulfstream G200,J,B,18,19,Yes
+KTF,KTF1,Kitfox1,A,A,10,6,Yes
+TBM,TBM9,SOCATA TBM 900,A,A,13,11,Yes
+P20,P208,Tecnam P-2008JC,P,A,9,7,Yes
+M20,M20F,MOONEY M20,A,A,11,8,Yes
+EC4,EC45,Eurocopter EC145,H,A,11,13,Yes
+DA4,DA40,Diamond DA40D,A,A,11,8,Yes
+T21,T214,Tupolev Tu-214,J,D,42,46,Yes
+L1P,TB20,SOCATA TB-20 TRINIDAD,A,A,10,8,Yes
+A45,AE45,AERO AE-45,T,A,12,8,Yes
+M34,M346,M346,M,A,10,12,Yes
+L1P,SR22,CIRRUS SR22,A,A,12,8,Yes
+T7.,T70.,Turkish Air Force,A,B,16,20,Yes
+T7,T70,SIKORSKY,H,B,16,20,Yes
+PA2,PA27,Piper PA-23-250 Aztec,A,A,11,9,Yes
+TB9,TB9,SOCATA TB-9,P,A,10,8,Yes
+220,A220,Airbus A220-300,J,E,35,38,Yes
+400,P400,Alpi Pioneer 400,P,A,9,7,Yes
+CN,C152,TRAINER A/C,P,A,11,8,Yes
+CN1,C172,CESSNA172N,A,A,11,8,Yes
+C10,C10T,Cessna 210 Centurion,P,A,11,9,Yes
+S25,SU25,SUKHOI SU25,M,A,15,16,Yes
+AT8,AT8T,Air Tractor AT-802-Fire Boss,P,B,18,11,Yes
+ECC,E135,AIRBUS HELICOPTERS EC135,H,A,10,10,Yes
+P20,2006,Tecnam P2006T,A,A,11,9,Yes
+D4,GEL,Helicopter,H,A,12,12,Yes
+EMB,EMB,EMB550,J,B,21,21,Yes
+H25,H750,Hawker 750,J,B,16,15,Yes
+PL4,PC24,PILATUS PC24,J,B,17,17,Yes
+GL7,GL7T,Bombardier Global 7500,J,C,32,34,Yes
+WT9,WT9,WT9 DYNAMIC,A,A,9,6,Yes
+VL3,VL3,AVEKO VL-3 SPIRIT,A,A,8,6,Yes
+295,E295,Embraer 295,J,C,35,42,Yes
+SF5,SF50,Cirrus Vision SF50,J,A,12,9,Yes
+HHJ,HDJT,HONDA HA-420,J,A,12,13,Yes
+EP3,E55P,EMBRAER EMB-505 PHENOM 300,J,B,16,16,Yes
+359,A359,AIRBUS INDUSTRIE A350-941 XWB,T,E,64,67,Yes
+C40,C40,Boeing C-40 Clipper,M,C,34,34,Yes
+LJ7,LJ75,LEARJET 75,T,B,16,18,Yes
+AN2,AN22,ANTONOV AN-22,J,E,64,58,Yes
+CJM,C510,CESSNA 510 Citation Mustang,P,A,13,12,Yes
+GJ,GLF,GULFSTREAM COMMANDER 690D,X,B,15,12,Yes
+339,A339,Airbus A330-900 Passenger,J,E,64,64,Yes
+C47,C47,Douglas C-47 Skytrain,M,C,29,19,Yes
+EC_,H130,Eurocopter EC130 (now Airbus Helicopters H130),H,A,11,11,Yes
+D62,DA62,Diamond DA62,P,A,15,9,Yes
+290,E290,Embraer E190-E2,J,C,34,36,Yes
+R95,RJ95,RRJ95/SSJ100-Sukhoy Superdzhet 100,T,C,28,30,Yes
+P8,P8,Boeing P-8 Poseidon,M,D,38,39,Yes
+SAR,SA31,SA 315B -AEROSPATIALE LAMA,H,A,12,10,Yes
+CN3,C337,SKYMASTER,P,A,11,9,Yes
+BS1,BS10,BLACKSHAPE PRIME BS100,P,A,8,7,Yes
+172,F172,CESSNA F172P,A,A,11,8,Yes
+CN1,C177,Cessna 177 Cardinal,P,A,11,8,Yes
+E19,E195,EMBRAER 195,J,C,29,39,Yes
+K32,KA32,KAMOV-32,H,A,16,12,Yes
+EPI,EPIC,EPIC,J,A,13,10,Yes
+ER3,ER3,AIR HUMBURG,T,A,20,26,Yes
+C56,C56,Cessna Citation Excel XLS,A,B,16,17,Yes
+H25,H800,Hawker 800XP,A,B,11,14,Yes
+GLF,G650,GULFSTREAM G650ER,T,C,31,31,Yes
+LXB,G450,Gulfstream 450 GIV-X,J,A,24,27,Yes
+C56,C56X,Cessna 560XL Citation XLS+,J,B,17,16,Yes
+E35,E35L,Embraer Legacy 600,J,B,21,26,Yes
+PA3,PA31,PA-31-350 Navajo Chieftain,A,A,12,10,Yes
+FA8,FA8X,Dassault Falcon 8X,J,C,26,24,Yes
+AS5,AS50,AS350 LIGHT TRANSPORT HELICOPTER,H,A,11,11,Yes
+M77,M777,Maule M-7,P,A,10,7,Yes
+C25,C25A,Cessna 525A CitationJet CJ2+,J,A,14,13,Yes
+GLF,GLF5,GLF5 - Gulfstream G300,J,C,28,29,Yes
+ER3,E35L,Embraer Legacy 650,J,B,21,26,Yes
+EPI,E100,EPIC AIRCRAFT E1000,T,A,13,10,Yes
+BEL,BELL,BELL HELICOPTER,A,A,10,11,Yes
+EMB,E545,Embraer EMB-545 Legacy 450,J,B,20,20,Yes
+B789,B789,Boeing 787/900 Dreamliner,J,E,60,63,Yes
+L39,L39,AERO L39 ALBATROS,P,A,9,12,Yes
+CL35,CL35,Bombardier Challenger 350,J,B,21,21,Yes
+ZP,ZPP,Robinson Helicopter,H,A,11,12,Yes
+CL35,BCS3,Bombardier Challenger,J,B,21,21,Yes
+BE30,BE30,BERIEV30,T,B,17,16,Yes
+KODI,KODI,Kodiak 100,T,A,14,10,Yes
+V22,V22,V-22 Osprey,M,B,14,18,Yes
+CV22,CV22,CV-22 Osprey,M,A,14,17,Yes
+ALO3,ALO3,Alouette 3,H,A,10,11,Yes
+GLF6,GLF6,Gulfstream G650,J,C,30,30,Yes
+A400,A400,AIRBUS A400M Atlas,M,D,42,45,Yes
+E50P,E50P,EMBRAER Phenom 100,J,A,13,13,Yes
+PA34,PA34,Piper PA-34 Seneca,A,B,12,9,Yes
+M171,M171,MI171,H,B,21,18,Yes
+P46T,P46T,Piper PA-46,P,A,13,9,Yes
+B788,B788,Boeing 787 Dreamliner B787/800,J,E,60,57,Yes
+G280,G280,Gulfstream G280,J,B,19,20,Yes
+AC90,AC90,Rockwell Turbo Commander 690,J,A,14,14,Yes
+AT75,AT75,ATR 72-500,J,C,27,27,Yes
+PA31,PA31,Piper PA-31 Navajo,P,A,12,10,Yes
+C182,C182,Cessna 182,A,A,11,9,Yes
+B429,B429,Bell 429 GlobalRanger,H,A,11,13,Yes
+77F,B77F,Boeing 777 Freighter,J,E,65,64,Yes
+748,B748,Boeing 747-8F,J,F,69,77,Yes
+AS32,AS32,AS332 Super Puma H215,H,B,19,17,Yes
+CL30,CL30,Bombardier Challenger 300,J,B,20,21,Yes
+P210,P210,CESSNA P210N CENTURION,A,A,11,9,Yes
+C26,C26,Fairchild C-26 Metroliner,A,A,14,13,Yes
+A109,A109,AgustaWestland AW109,H,A,11,13,Yes
+SSJ1,SSJ1,Sukhoi Superjet 100-SSJ 100-95,J,C,28,30,Yes
+SB,SF34,SAAB340,A,B,21,20,Yes
+DHC6,DHC6,De Hevilland Canada DHC6,J,B,20,16,Yes
+KA32,KA27,Kamov Ka-27,H,B,16,11,Yes
+MI17,MI17,Mil Mi-17,H,B,21,18,Yes
+SW4,S227,Fairchild Swearingen Metroliner SA 227-DC Metro 23,A,B,17,18,Yes
+G150,G150,Gulfstream G150,J,B,17,17,Yes
+E170,E170,EMBRAER EMB-170,J,C,26,30,Yes
+S92A,S92A,Sikorsky S-92,H,B,17,21,Yes
+C206,C206,Cessna T206H,A,A,11,9,Yes
+GL5T,GL5T,Bombardier BD-700-1A11 Global 5000,J,C,29,30,Yes
+PC12,PC12,Pilatus PC-12,A,B,16,14,Yes
+DA42,DA42,Diamond DA42 Twin Star,A,A,14,9,Yes
+A20,A20,A20,A,A,3,3,Yes
+PAY3,P28R,Piper PA-42-700 Cheyenne III,A,A,13,14,Yes
+1100,1100,Microlight aircraft SA1100,A,A,8,7,Yes
+LJ31,LJ31,Learjet 31A,A,A,14,15,Yes
+P28A,P28A,EMBRAER Carioquinha,M,A,9,7,Yes
+BER2,BER2,Beriev Be-200 Altair,M,C,33,32,Yes
+C25B,C25B,Cessna 525B CitationJet CJ3,J,B,16,15,Yes
+A148,A148,Antonov An-148,A,C,29,29,Yes
+H25A,H25A,British Aerospace 125/Dominie Hawker 1000,P,A,14,15,Yes
+K135,K135,KC-135 Stratotanker,M,D,40,42,Yes
+AN30,AN30,ANTONOV 30 AN-30,J,C,29,24,Yes
+EA50,EA50,ECLIPSE AVIATION CORP EA500,A,A,12,11,Yes
+E175,E175,Embraer 175,J,C,26,32,Yes
+A139,A139,Agusta Westland AW-139,A,A,13,16,Yes
+BK17,BK17,Eurocopter BK-117,P,A,13,11,Yes
+YK55,YK55,Yakovlev Yak-55,A,A,8,7,Yes
+1329,1329,Lockheed L-1329 Jetstar,A,B,17,19,Yes
+C208,C208,Cessna 208 Caravan,A,B,16,12,Yes
+HA4T,HA4T,HAWKER400XP,A,A,13,14,Yes
+C650,C650,Cessna 650 Citation 3,A,B,17,17,Yes
+G100,G100,Gulfstream G100,A,B,17,17,Yes
+B350,B350,Beechcraft Super King Air B350,A,B,17,14,Yes
+TBM7,TBM7,SOCATA TBM-700/TBM 850,A,A,13,11,Yes
+C500,C500,Cessna 500 & 501 Citation,A,A,14,14,Yes
+LJ40,LJ40,Learjet 40,A,A,15,17,Yes
+C750,C750,Cessna 750 Citation 10,X,B,20,22,Yes
+BE9L,BE9L,Beech E90 King Air,A,A,14,11,Yes
+C441,C441,Cessna 441 Conquest 2,A,B,16,12,Yes
+C25A,C25A,Cessna 525A CitationJet CJ2,A,B,15,14,Yes
+AT4,AT42,Aerospatiale/Alenia ATR42-500,T,C,25,23,Yes
+E190,E190,EMBRAER 190,M,C,29,37,Yes
+YK52,YK52,Yakovlev Yak-52,A,A,10,8,Yes
+C27,C27J,C27J SPARTAN,M,C,29,23,Yes
+B200,BE20,Beechcraft,A,B,17,13,Yes
+B200,B200,Beechcraft B 200 / B 300 Super King Air,A,B,17,14,Yes
+A28,AN28,Antonov AN-28,P,B,22,13,Yes
+CR9,CRJ9,Bombardier CRJ-900,J,C,25,36,Yes
+HSF,TEX2,Hawker Beechcraft T-6 Texan 2/CT-156 Harvard 2,J,A,11,11,Yes
+MIH,MI24,Mil Mi-24,H,A,7,22,Yes
+LRJ,LJ60,Learjet LJ60,J,A,14,18,Yes
+LRJ,LJ55,Learjet LJ55,J,A,14,17,Yes
+LRJ,LJ45,Learjet LJ45,J,A,15,18,Yes
+LRJ,LJ35,Learjet LJ35,J,A,12,15,Yes
+T334,T334,Tupolev Tu-334,J,C,30,32,Yes
+MI26,MI26,MIL MI26,M,C,32,40,Yes
+C27J,C27J,Alenia C-27J Spartan,M,C,29,23,Yes
+DH2,DH8B,DeHavilland DHC-8 Dash 8 S200,T,C,26,23,Yes
+D1Y,DC10,McDonnell Douglas DC-10-30 / 40 Freighters,J,D,51,56,Yes
+A74,AN74,Antonov An-74,J,C,32,28,Yes
+764,B764,Boeing 767-400 Passenger,J,D,52,61,Yes
+722,B722,Boeing 727-200 Passenger,J,C,33,47,Yes
+72Y,B722,Boeing 727-200 Freighter,J,C,33,47,Yes
+346,A346,Airbus A340-600 Passenger,J,E,63,75,Yes
+A26,AN26,Antonov AN-26,T,C,30,24,Yes
+C5,C5,Lockheed L-500 Galaxy,M,F,68,75,Yes
+FA7X,FA7X,Dassault Falcon 7X,J,C,26,23,Yes
+C560,C560,Cessna Citation Encore C560,J,B,16,15,Yes
+C295,C295,CASA C295,T,C,26,25,Yes
+P180,P180,Piaggio P-180 Avanti,P,A,14,15,Yes
+A225,A225,Antonov AN-225 Mriya Freighter,J,,89,84,Yes
+D10,DC10,McDonnell Douglas DC-10 Passenger,J,D,47,56,Yes
+A22,AP22,Aeroprakt A-22,P,A,10,7,Yes
+C130,C130,Lockheed C-130 Hercules,M,D,41,30,Yes
+HSF,PRM1,Raytheon 390 Premier I,J,A,14,14,Yes
+EC,EC,EUROCOPTER,H,A,10,10,Yes
+CL6,CL60,Canadair CL-600 Challenger 601 & 604,J,B,20,20,Yes
+F2TH,F2TH,Dassault (Breguet Mystere) Falcon 2000,A,B,21,20,Yes
+FA10,FA10,Dassault (Breguet Mystere) Falcon 10,J,A,14,14,Yes
+GRJ,GLF5,G-5SP Gulfstream G500,J,C,29,30,Yes
+A40,A140,Antonov AN-140,T,C,25,23,Yes
+CR1,CRJ1,Bombardier CRJ-100,J,B,22,28,Yes
+CR2,CRJ2,Bombardier CRJ-200,J,B,22,28,Yes
+CR7,CRJ7,Bombardier CRJ-700,J,B,23,32,Yes
+HSF,H25B,Hawker 800,J,B,17,16,Yes
+C160,C160,CIKORSKY C160,M,D,40,32,Yes
+CL1,CL6,Challenger 650,J,B,20,21,Yes
+Q40,Q400,Bombardier Dash 8-Q400,J,C,28,33,Yes
+HSF,HA4T,4000 Hawker Horizon,J,B,19,22,Yes
+HSF,H25C,Hawker 1000,T,B,16,17,Yes
+GLEX,GLEX,Global Express/XRS/6000 Global 5000/5500/6500,J,C,29,30,Yes
+C17,C17,Boeing C-17 Globemaster 3,M,D,52,53,Yes
+LLLL,LLL,Light Aircraft,A,,,,Yes
+DF2,FA20,Dassault (Breguet Mystere) Falcon 20,J,B,17,17,Yes
+CL6,CL6,Canadair CL-60,J,B,20,21,Yes
+CL3,T33,Canadair CL-30,J,B,21,21,Yes
+AN2,AN2,Antonov AN-2,P,B,19,13,Yes
+EMJ,E135,Embraer EMB-135,J,B,21,27,Yes
+GRJ,GLF5,G-5SP Gulfstream G550,J,C,29,30,Yes
+HSF,H25B,Hawker 850,J,B,16,16,Yes
+ERS,ER,HS123,T,C,30,50,Yes
+YK4,YK40,Yakolev Yak -40,J,C,25,21,Yes
+YK2,YK42,Yakolev Yak -42,J,C,35,37,Yes
+XXX,XXX,UNKNOWN - Unschedule Flights,X,,,,Yes
+WWP,WW24,Israel Aircraft Ind. 1124 West,J,B,14,16,Yes
+VGF,VGF,BAC-Vickers Merchantman,T,D,37,38,Yes
+VCV,VICV,BAC-Vickers Viscount,T,C,29,27,Yes
+TU5,T154,Tupolev Tu-154,J,D,38,48,Yes
+TU3,T134,Tupolev Tu-134,J,C,29,38,Yes
+T20,T204,Tupolev Tu-204,J,D,42,46,Yes
+SWM,SW3,Fairchild Metroliner,T,B,18,19,Yes
+SHS,SC7,Shorts Skyvan,T,B,20,13,Yes
+SH6,SH36,Shorts 360,T,B,23,22,Yes
+SH3,SH33,Shorts 330,T,B,23,18,Yes
+SF3,SF34,Saab SF 340,T,B,22,20,Yes
+S76,S76,Sikorsky S-76,H,A,14,16,Yes
+S61,S61A,Sikorsky S-61,H,B,19,22,Yes
+S58,S58,Sikorsky S-58T,H,B,17,14,Yes
+S20,SB20,Saab 2000,T,C,25,28,Yes
+PN6,P68,Partenavia P.68,P,A,12,10,Yes
+PL6,PC6T,Pilatus PC-6-Turbo prop.,T,B,16,11,Yes
+PAG,P28R,Piper Arrow,P,A,10,8,Yes
+NDH,NDH,Aerospatiale SA 365 Dauphin 2,H,A,12,14,Yes
+NDE,AS50,Aerospatiale AS 350 Astar,H,A,11,13,Yes
+NDC,S601,Aerospatiale SN601 Corvette,J,A,13,14,Yes
+ND2,N262,Aerospatiale N262 / Mohawk 298,T,B,22,20,Yes
+MU2,MU2,Mitsubishi MU-2,T,A,12,11,Yes
+MIH,MI8,Mil Mi-8,H,B,21,18,Yes
+MBH,B105,MBB (Eurocopter) BO.105,H,A,10,12,Yes
+M95,MD95,McDonnell Douglas MD-95,J,C,29,38,Yes
+M90,MD90,McDonnell Douglas MD-90,J,C,33,47,Yes
+M88,MD88,McDonnell Douglas MD-88,J,C,33,46,Yes
+M87,MD87,McDonnell Douglas MD-81,J,C,33,46,Yes
+M83,MD83,McDonnell Douglas MD-83,J,C,33,46,Yes
+M82,MD82,McDonnell Douglas MD-82,J,C,33,46,Yes
+M81,MD81,McDonnell Douglas MD-81,J,C,33,46,Yes
+M80,MD80,McDonnell Douglas MD-80,J,C,33,46,Yes
+M1M,MD11,McDonnell Douglas MD 11 Combi,J,D,52,62,Yes
+M1F,MD11,McDonnell Douglas MD 11 Freighter,J,D,52,62,Yes
+M11,MD11,McDonnell Douglas MD 11 Passenger,J,D,52,62,Yes
+LRJ,LJ25,Learjet LJ25,J,A,11,15,Yes
+LOH,C130,Lockheed L-100 Hercules,T,D,41,35,Yes
+LOH,LOH,Lockheed L-100 Hercules,T,D,40,34,Yes
+L4T,L410,Let L410 Turbojet,T,B,20,15,Yes
+L49,L49,Lockheed L-1049 Super Constell,J,D,37,35,Yes
+L1F,L101,Lockheed L-1011 Freighter,J,D,48,54,Yes
+L15,L101,Lockheed L-1011-500 Tristar,J,D,50,50,Yes
+L11,L101,Lockheed L-1011-200,J,D,48,54,Yes
+JU5,JU52,Junkers Ju52/3m,P,C,29,19,Yes
+JS41,JS41,BAE Jetstream 41,T,B,18,29,Yes
+JS31,JS31,BAE Jetstream 31,T,B,16,15,Yes
+ILW,IL86,Ilyushin II-86,J,D,48,60,Yes
+IL9,IL96,Ilyushin II-96-300,J,E,60,55,Yes
+IL8,IL18,Ilyushin II-18,J,D,37,36,Yes
+IL7,IL76,Ilyushin II-76,J,D,51,47,Yes
+IL6,IL62,Ilyushin II-62,J,D,43,53,Yes
+I14,I114,Ilyushin Il-114,T,C,30,27,Yes
+HSF,HSF,British Aerospace Argosy,M,C,35,26,Yes
+HS7,A748,BAC (Hawker Siddeley) 748,T,C,31,20,Yes
+HPH,HPH,BRITISH AEROSPACE BAe-146-100,J,C,26,26,Yes
+HOV,HOV,Hovercraft,S,A,,,Yes
+HEC,COUR,Helio Courier,P,A,12,9,Yes
+H25,H25B,British Aerospace 125,J,B,17,16,Yes
+GRJ,GLF4,G-4 Gulfstream G400,J,C,24,27,Yes
+GRJ,GLF3,G-1159A Gulfstream 3,J,B,24,25,Yes
+GRJ,GLF2,G-1159 Gulfstream 2,J,B,24,24,Yes
+GLX,GLX,Lockheed C-5 Galaxy,M,F,68,75,Yes
+FRJ,J328,DORNIER 328 JET,X,B,21,21,Yes
+328,D328,Dornier Do 328,J,B,21,21,Yes
+DF2,FA50,Dassault (Breguet Mystere) Falcon 50,J,B,19,19,Yes
+DF2,F2TH,Dassault (Breguet Mystere) Falcon 2000,J,B,20,21,Yes
+F70,F70,Fokker 70,J,C,29,31,Yes
+F50,F50,Fokker 50,T,C,29,26,Yes
+F27,F27,Fokker F27 Friendship/Fairchil,T,C,29,26,Yes
+F24,F28,Fokker F28-4000 Fellowship,J,C,25,30,Yes
+F23,F28,Fokker F28-3000 Fellowship,J,C,25,27,Yes
+F22,F28,Fokker F28-2000 Fellowship,J,B,24,30,Yes
+F21,F28,Fokker F28-1000 Fellowship,J,B,24,28,Yes
+F20,F20,Northrop F-20 Tigershark,M,A,8,14,Yes
+EMB,E110,Embraer EMB-110 Bandeirulha,T,B,16,16,Yes
+EMJ,E145,Embraer EMB-145,J,B,21,29,Yes
+EM2,E120,Embraer EMB-120 Brasilia,T,B,20,20,Yes
+DHT,DHC6,DeHavilland DHC-6 Twin Otter,T,C,20,16,Yes
+DHP,DH2T,DeHavilland DHC-2 Beaver,P,A,15,10,Yes
+DHO,DH3T,DeHavilland DHC-3 Otter,P,B,18,13,Yes
+DHC,DH4C,DeHavilland Turbo DHC-4 Caribou,P,C,30,23,Yes
+DHB,DH2T,DeHavilland DHC-2 Turbo Beaver,T,A,15,10,Yes
+DH7,DHC7,DeHavilland DHC-7 Dash 7,T,C,29,25,Yes
+DH4,DH8D,DeHavilland DHC-8 Dash 8 S400,T,C,29,33,Yes
+DH3,DH8C,DeHavilland DHC-8 Dash 8 S300,T,C,28,26,Yes
+DH1,DH8A,DeHavilland DHC-8 Dash 8 S100,T,C,26,23,Yes
+DF3,F900,Dassault (Breguet Mystere) Falcon 900,J,B,20,21,Yes
+DC9,DC9,McDonnell Douglas DC-9-10 Passenger,J,C,28,32,Yes
+DC6,DC6,Douglas DC-6B/C Passenger,J,C,36,32,Yes
+DC3,DC3,Douglas DC-3 Passenger,P,C,30,20,Yes
+D9F,DC93,McDonnell Douglas DC-9 Freighter,J,C,29,39,Yes
+D95,DC95,McDonnell Douglas DC-9-50 Passenger,J,C,29,41,Yes
+D94,DC94,McDonnell Douglas DC-9-40 Passenger,J,C,29,39,Yes
+D93,DC93,McDonnell Douglas DC-9-30 Passenger,J,C,29,37,Yes
+D92,DC92,McDonnell Douglas DC-9-20 Passenger,J,C,29,32,Yes
+D8Y,DC87,Douglas DC-8-71/72/73 Freighter,J,D,46,58,Yes
+D8X,DC86,Douglas DC-8-/61/62/63 Freighter,J,D,46,58,Yes
+D8Q,DC87,Douglas DC8 S 72 Passenger,J,D,46,58,Yes
+D8L,DC86,Douglas DC8 S 62,J,D,46,58,Yes
+D8B,DC87,Douglas DC8 S 73 Passenger,J,D,46,58,Yes
+D8A,DC86,Douglas DC8 S 63,J,D,46,58,Yes
+D87,DC87,Douglas DC8 S 71 Passenger,J,D,46,58,Yes
+D86,DC86,Douglas DC8 S 61 Passenger,J,D,46,58,Yes
+D85,DC85,Douglas DC8-50 Passenger,J,D,46,58,Yes
+D6F,DC6,Douglas DC -6A/B/C Freighter,J,C,36,32,Yes
+D3F,DC3,Douglas DC-3 Freighter,P,C,30,20,Yes
+D3S,D328,Dornier 328,T,B,21,22,Yes
+D2S,D228,Dornier 228,T,B,17,17,Yes
+D1M,DC10,McDonnell Douglas DC 10 Mixed,J,D,47,56,Yes
+D1F,DC10,McDonnell Douglas DC-10 All Freighters,J,D,51,56,Yes
+D1C,DC10,McDonnell Douglas DC-30/40,J,D,51,56,Yes
+D11,DC10,McDonnell Douglas DC-10-10/15,J,D,47,56,Yes
+D08,D08,ORAT TESTING,J,A,,,Yes
+CWC,C46,Curtiss C-46 Commando,P,C,33,24,Yes
+CVF,CVLP,Convair 440/580/600/640 Freigther,T,C,28,23,Yes
+CV6,CVLT,Convair 600/640 Passenger,T,C,32,24,Yes
+CV5,CVLT,Convair 580 Passenger,T,C,32,25,Yes
+CV4,CVLP,Convair 440 Metropolitan Passenger,P,C,32,25,Yes
+CS5,CN35,Casa CN-235,T,C,26,22,Yes
+CS2,C212,Casa C212/IPTN NC-212 Aviocar,T,B,21,17,Yes
+CRV,S210,Aerospatiale SE210 Caravelle,J,C,34,33,Yes
+C550,C550,Cessna Citation Bravo C550,J,B,16,15,Yes
+C680,C680,Cessna Citation Sovereign C680,J,B,20,20,Yes
+C320,C320,Cessna Executive Skyknight C320,P,A,11,9,Yes
+CL4,CL4G,Canadair CL-44,J,D,43,42,Yes
+CD2,NOMA,GAF Nomad,T,B,17,16,Yes
+BNT,BN2P,Pilatus Britten-Norman BN-2A,P,B,16,15,Yes
+BNI,BN2T,Pilatus Britten-Norman BN-2A/B,P,A,15,11,Yes
+BELL,B212,Bell Helicopters B212,H,A,15,18,Yes
+BES,B190,Beechcraft 1900/1900C,T,B,18,18,Yes
+BEH,B190,Beechcraft 1900D,T,B,18,18,Yes
+HSF,BE40,400 Beechjet,J,A,13,15,Yes
+BE9,BE99,Beechcraft 99 Airliner,T,A,14,14,Yes
+720,B720,Boeing 720/720B (707-020/020B),J,D,40,42,Yes
+B15,BA11,BAC One-Eleven 500/Rombac 1-11,J,C,29,33,Yes
+B14,BA11,BAC One-Eleven 400/475,J,C,27,29,Yes
+B13,BA11,BAC One-Eleven 300,J,C,27,29,Yes
+B12,BA11,BAC One-Eleven 200,J,C,27,29,Yes
+ATP,ATP,British Aerospace ATP,T,C,31,26,Yes
+AT7,AT72,Aerospatiale/Alenia ATR72,T,C,28,28,Yes
+AT4,AT43,Aerospatiale/Alenia ATR42-300/320,T,C,25,23,Yes
+AT5,AT45,Aerospatiale/Alenia ATR42-500,J,C,25,23,Yes
+AR8,RJ85,BAE Avro Int. Avroliner RJ85,J,C,27,29,Yes
+AR7,RJ70,Avro Int. Avroliner RJ70,J,C,27,27,Yes
+AR1,RJ1H,BAE Avro Int. Avroliner RJ100,J,C,27,31,Yes
+ANF,AN12,Antonov AN-12,T,D,38,33,Yes
+A72,AN72,Antonov An-72,J,C,32,28,Yes
+A32,AN32,Antonov AN-32,T,C,30,24,Yes
+AN4,AN24,Antonov AN-24,T,C,30,24,Yes
+GRJ,GLF4,G-4 Gulfstream4,J,C,24,27,Yes
+AB3,A30B,Airbus A300 Passenger,J,D,45,54,Yes
+AB6,A306,Airbus A300-600 Passenger,J,D,45,54,Yes
+AB4,A30B,Airbus A300B2/B4/C4 Passenger,J,D,45,54,Yes
+A4F,A124,Antonov AN-124 Ruslan,J,F,72,69,Yes
+773,B773,Boeing 777-300 Passenger,J,E,61,74,Yes
+772,B772,Boeing 777-200 Passenger,J,E,61,64,Yes
+76Y,B763,Boeing 767-300 Freighter,J,D,48,55,Yes
+76X,B762,Boeing 767-200 Freighter,J,D,48,49,Yes
+763,B763,Boeing 767-300 Passenger,J,D,48,55,Yes
+762,B762,Boeing 767-200 Passenger,J,D,48,49,Yes
+752,B75F,Boeing 757 Freighter,J,D,38,48,Yes
+752,B75M,Boeing 757 Combi,J,D,38,48,Yes
+753,B753,Boeing 757-300 Passenger,J,D,38,54,Yes
+752,B752,Boeing 757-200 Passenger,J,D,38,48,Yes
+74Y,B744,Boeing 747-400 Freighter,J,E,64,71,Yes
+74T,B741,Boeing 747-100 Freighter,J,E,60,71,Yes
+74R,B74R,Boeing 747SR,J,E,60,71,Yes
+74L,N74S,Boeing 747SP,J,E,60,57,Yes
+74E,B744,Boeing 747-400 Combi,J,E,64,71,Yes
+74D,B743,Boeing 747-300 Combi,J,E,60,71,Yes
+74C,B742,Boeing 747-200 Combi,J,E,60,71,Yes
+744,B744,Boeing 747-400 Passenger,J,E,65,71,Yes
+743,B743,Boeing 747-300 Passenger,J,E,60,71,Yes
+742,B742,Boeing 747-200 Passenger,J,E,60,71,Yes
+741,B741,Boeing 747-100 Passenger,J,E,60,71,Yes
+73Y,B73Y,Boeing 737-300 Freighter,J,C,29,34,Yes
+732,B73X,Boeing 737-200 Freighter,J,C,29,31,Yes
+73G,B737,Boeing 737-700 Passenger,J,C,36,34,Yes
+732,B732,Boeing 737-200 Passenger,J,C,29,31,Yes
+739,B739,Boeing 737-900 Passenger,J,C,36,43,Yes
+738,B738,Boeing 737-800 Passenger,J,C,36,40,Yes
+731,B731,Boeing 737-100 Passenger,J,C,29,29,Yes
+736,B736,Boeing 737-600 Passenger,J,C,34,32,Yes
+735,B735,Boeing 737-500 Passenger,J,C,29,32,Yes
+734,B734,Boeing 737-400 Passenger,J,C,29,37,Yes
+733,B733,Boeing 737-300 Passenger,J,C,29,34,Yes
+74X,B742,Boeing 747-200 Freighter,J,E,60,71,Yes
+73M,B732,Boeing 737-200 Combi,J,C,29,31,Yes
+72B,b721,Boeing 727-100 Combi,J,C,33,41,Yes
+72X,B721,Boeing 727-100 Freighter,J,C,33,41,Yes
+72C,B722,Boeing 727-200 Combi,J,C,33,47,Yes
+72S,B722,Boeing 727-200 Advanced,J,C,33,47,Yes
+721,B721,Boeing 727-100 Passenger,J,C,33,41,Yes
+70M,B703,Boeing 707/320C Combi,J,D,44,47,Yes
+717,B712,Boeing 717 All models,J,C,33,41,Yes
+70F,B703,Boeing 707 Freighter,J,D,44,47,Yes
+703,B703,Boeing 707-300 Passenger,J,D,44,47,Yes
+345,A345,Airbus A340-500 Passenger,J,E,63,68,Yes
+343,A343,Airbus A340-300 Passenger,J,E,60,64,Yes
+342,A342,Airbus A340-200 Passenger,J,E,60,59,Yes
+333,A333,Airbus A330-300 Passenger,J,E,60,64,Yes
+332,A332,Airbus A330-200 Passenger,J,E,60,59,Yes
+330,A33F,Airbus A330/200 Freighter,J,E,60,59,Yes
+321,A321,Airbus A321 Passenger,J,C,35,45,Yes
+320,A320,Airbus A320 Passenger,J,C,35,38,Yes
+319,A319,Airbus A319 Passenger,J,C,35,34,Yes
+318,A318,Airbus A318 Passenger,J,C,35,32,Yes
+313,A310,Airbus A310-300 Passenger,J,D,44,47,Yes
+31Y,A310,Airbus A310-200 Passenger,J,D,44,47,Yes
+31F,A310,Airbus A310-200 Freighter,J,D,44,47,Yes
+ABF,A30B,Airbus A300 Freighter,J,D,45,54,Yes
+N/A,14F,British Aerospace 146 Freighter,J,C,27,31,Yes
+143,B463,British Aerospace 146-300 Pass,J,C,27,31,Yes
+142,B462,British Aerospace 146-200 Pass,J,C,27,29,Yes
+141,B461,British Aerospace 146-100 Pass,J,C,26,31,Yes
+100,F100,Fokker 100,J,C,29,36,Yes
