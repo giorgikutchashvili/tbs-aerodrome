@@ -137,6 +137,13 @@ export default function AssignmentPanel({
   const [newAirline, setNewAirline] = useState(false)
   const [newAlName, setNewAlName] = useState('')
   const [newAlCode, setNewAlCode] = useState('')
+  // Inline "add flight while creating airline" form
+  const [newFlOpen, setNewFlOpen] = useState(false)
+  const [newFlNo, setNewFlNo] = useState('')
+  const [newFlRoute, setNewFlRoute] = useState('')
+  const [newFlArr, setNewFlArr] = useState('')
+  const [newFlDep, setNewFlDep] = useState('')
+  const [newFlDays, setNewFlDays] = useState([])
 
   // Load Firestore data
   useEffect(() => {
@@ -284,12 +291,45 @@ export default function AssignmentPanel({
     onUpdateStand({ ...stand, status: 'free', flight: null, assignments: [] }, false)
   }
 
-  const handleNewAirline = async () => {
-    if (!newAlName.trim()||!newAlCode.trim()) return
-    const al = { code: newAlCode.trim().toUpperCase(), name: newAlName.trim(), country:'' }
-    try { await addDoc(collection(db,'airlines'),al); setFsAirlines(p=>[...p,al].sort((a,b)=>a.name.localeCompare(b.name)))
-      setSelAirline(al); setNewAirline(false); setNewAlName(''); setNewAlCode('') }
-    catch(e) { setToast({t:'error',m:'Failed to save'}) }
+  const resetNewAirlineForm = () => {
+    setNewAirline(false)
+    setNewAlName(''); setNewAlCode('')
+    setNewFlOpen(false); setNewFlNo(''); setNewFlRoute('')
+    setNewFlArr(''); setNewFlDep(''); setNewFlDays([])
+  }
+
+  const handleNewAirline = async (includeFlight) => {
+    if (!newAlName.trim() || !newAlCode.trim()) return
+    const al = { code: newAlCode.trim().toUpperCase(), name: newAlName.trim(), country: '' }
+    if (includeFlight && !newFlNo.trim()) {
+      setToast({ t: 'error', m: 'Flight number is required' }); return
+    }
+    try {
+      await addDoc(collection(db, 'airlines'), al)
+      setFsAirlines(p => [...p, al].sort((a, b) => a.name.localeCompare(b.name)))
+
+      let savedFlight = null
+      if (includeFlight && newFlNo.trim()) {
+        const fl = {
+          flightNo: newFlNo.trim(),
+          airline: al.name,
+          route: newFlRoute.trim(),
+          arrival: newFlArr || '',
+          departure: newFlDep || '',
+          ...(newFlDays.length ? { days: newFlDays } : {}),
+        }
+        const ref = await addDoc(collection(db, 'flights'), fl)
+        savedFlight = { ...fl, _id: ref.id }
+        setFsFlights(p => [...p, savedFlight])
+      }
+
+      setSelAirline(al)
+      if (savedFlight) handleFlightSelect(savedFlight)
+      resetNewAirlineForm()
+      setToast({ t: 'success', m: savedFlight ? 'Airline + flight saved' : 'Airline saved' })
+    } catch (e) {
+      setToast({ t: 'error', m: 'Failed to save: ' + (e.message || '') })
+    }
   }
 
   const hdr = {
@@ -404,12 +444,91 @@ export default function AssignmentPanel({
                     <Plus size={12}/> Create new airline</div>} />
               </>) : (
                 <div style={{ background:'#161b22', border:'1px solid rgba(56,189,248,0.2)', borderRadius:6, padding:10 }}>
-                  <div style={{ fontSize:11, color:'#388bfd', fontWeight:600, marginBottom:6 }}>New Airline</div>
-                  <input value={newAlName} onChange={e=>setNewAlName(e.target.value)} placeholder="Name" style={{...inp,marginBottom:6}} />
-                  <input value={newAlCode} onChange={e=>setNewAlCode(e.target.value)} placeholder="IATA code" style={{...inp,marginBottom:8}} />
-                  <div style={{display:'flex',gap:6}}>
-                    <button onClick={handleNewAirline} style={{flex:1,padding:'6px 12px',borderRadius:6,background:'#388bfd',color:'#fff',border:'none',cursor:'pointer',fontSize:12,fontWeight:500}}>Save</button>
-                    <button onClick={()=>setNewAirline(false)} style={{padding:'6px 12px',borderRadius:6,background:'#484f58',color:'#e6edf3',border:'none',cursor:'pointer',fontSize:12}}>Cancel</button>
+                  <div style={{ fontSize: 10, color: '#388bfd', fontWeight: 700, letterSpacing: 1.2,
+                                textTransform: 'uppercase', marginBottom: 8 }}>New Airline</div>
+                  <input value={newAlName} onChange={e=>setNewAlName(e.target.value)}
+                         placeholder="Name" style={{...inp, marginBottom: 6}} />
+                  <input value={newAlCode} onChange={e=>setNewAlCode(e.target.value)}
+                         placeholder="IATA code" style={{...inp, marginBottom: 10}} />
+
+                  {/* Collapsible optional-flight section */}
+                  <button type="button" onClick={() => setNewFlOpen(v => !v)}
+                          style={{
+                            width: '100%', padding: '6px 10px', borderRadius: 6, marginBottom: 8,
+                            background: 'rgba(255,255,255,0.03)', border: '1px dashed rgba(255,255,255,0.12)',
+                            color: '#94a3b8', cursor: 'pointer', fontSize: 11, fontWeight: 600,
+                            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                          }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                      <Plus size={11} style={{ transform: newFlOpen ? 'rotate(45deg)' : 'none', transition: 'transform 0.15s' }} />
+                      Add Flight (optional)
+                    </span>
+                    <ChevronDown size={11} style={{ transform: newFlOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s' }} />
+                  </button>
+
+                  {newFlOpen && (
+                    <div style={{ marginBottom: 10 }}>
+                      <div style={{ fontSize: 10, color: '#388bfd', fontWeight: 700, letterSpacing: 1.2,
+                                    textTransform: 'uppercase', marginBottom: 6 }}>Add Flight</div>
+                      <input value={newFlNo} onChange={e => setNewFlNo(e.target.value)}
+                             placeholder="Flight No — e.g. TK376/7"
+                             style={{ ...inp, marginBottom: 6 }} />
+                      <input value={newFlRoute} onChange={e => setNewFlRoute(e.target.value)}
+                             placeholder="Route — e.g. IST-TBS-IST"
+                             style={{ ...inp, marginBottom: 6 }} />
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, marginBottom: 8 }}>
+                        <input type="time" value={newFlArr}
+                               onChange={e => setNewFlArr(e.target.value)} style={inp} />
+                        <input type="time" value={newFlDep}
+                               onChange={e => setNewFlDep(e.target.value)} style={inp} />
+                      </div>
+                      <div style={{ fontSize: 10, color: '#94a3b8', fontWeight: 500, marginBottom: 4 }}>Days</div>
+                      <div style={{ display: 'flex', gap: 3, flexWrap: 'wrap', marginBottom: 4 }}>
+                        {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => {
+                          const on = newFlDays.includes(d)
+                          return (
+                            <button key={d} type="button" onClick={() => {
+                              setNewFlDays(prev => on ? prev.filter(x => x !== d) : [...prev, d])
+                            }} style={{
+                              padding: '3px 8px', fontSize: 10, borderRadius: 4, cursor: 'pointer',
+                              border: on ? '1px solid rgba(56,189,248,0.5)' : '1px solid rgba(255,255,255,0.1)',
+                              background: on ? 'rgba(56,189,248,0.18)' : 'transparent',
+                              color: on ? '#38bdf8' : '#94a3b8',
+                              fontWeight: 600,
+                            }}>{d}</button>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Buttons */}
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {newFlOpen && (
+                      <button type="button" onClick={() => handleNewAirline(true)}
+                              disabled={!newAlName.trim() || !newAlCode.trim() || !newFlNo.trim()}
+                              style={{
+                                flex: 1, minWidth: 130, padding: '7px 10px', borderRadius: 6,
+                                background: '#388bfd', color: '#fff', border: 'none',
+                                cursor: 'pointer', fontSize: 11, fontWeight: 600,
+                                opacity: (!newAlName.trim() || !newAlCode.trim() || !newFlNo.trim()) ? 0.5 : 1,
+                              }}>Save Airline &amp; Flight</button>
+                    )}
+                    <button type="button" onClick={() => handleNewAirline(false)}
+                            disabled={!newAlName.trim() || !newAlCode.trim()}
+                            style={{
+                              flex: 1, padding: '7px 10px', borderRadius: 6,
+                              background: newFlOpen ? 'rgba(56,189,248,0.15)' : '#388bfd',
+                              color: newFlOpen ? '#38bdf8' : '#fff',
+                              border: newFlOpen ? '1px solid rgba(56,189,248,0.25)' : 'none',
+                              cursor: 'pointer', fontSize: 11,
+                              fontWeight: newFlOpen ? 500 : 600,
+                              opacity: (!newAlName.trim() || !newAlCode.trim()) ? 0.5 : 1,
+                            }}>Save Airline Only</button>
+                    <button type="button" onClick={resetNewAirlineForm} style={{
+                      padding: '7px 10px', borderRadius: 6, background: '#484f58',
+                      color: '#e6edf3', border: 'none', cursor: 'pointer', fontSize: 11,
+                    }}>Cancel</button>
                   </div>
                 </div>
               )}

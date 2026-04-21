@@ -36,10 +36,18 @@ export default function useSimulationMode(liveStands) {
     if (mode !== 'simulation' || !simId) { setSim(null); return }
     const unsub = onSimulationSnapshot(simId, (s) => {
       setSim(s)
-      if (s && s.dates?.length && (!dayKey || !s.dates.includes(dayKey))) {
-        setDayKey(s.dates[0])
+      if (s) {
+        if (s.dates?.length) {
+          if (!dayKey || dayKey === '__default' || !s.dates.includes(dayKey)) {
+            setDayKey(s.dates[0])
+          }
+        } else {
+          // Stand-only simulation (no dates): use a synthetic day key
+          if (dayKey !== '__default') setDayKey('__default')
+        }
+      } else {
+        setSimId(null); setDayKey(null)
       }
-      if (!s) { setSimId(null); setDayKey(null) }
     })
     return unsub
     // eslint-disable-next-line react-hooks/exhaustive-deps

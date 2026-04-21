@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Plus, Trash2, Copy, X, Play } from 'lucide-react'
+import { Plus, Trash2, Copy, X, Play, Pencil, Check } from 'lucide-react'
 import {
   onSimulationsSnapshot, createSimulation, deleteSimulation, duplicateSimulation,
+  renameSimulation,
 } from '../firebase/firestore'
+import DateRangeCalendar, { expandRange } from './DateRangeCalendar'
 
 function fmtDate(ymd) {
   if (!ymd) return ''
@@ -11,21 +13,12 @@ function fmtDate(ymd) {
   return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })
 }
 
-function datesFrom(startYmd, days) {
-  const list = []
-  const d = new Date(startYmd + 'T00:00:00')
-  for (let i = 0; i < days; i++) {
-    const nd = new Date(d)
-    nd.setDate(d.getDate() + i)
-    list.push(nd.toISOString().slice(0, 10))
-  }
-  return list
-}
-
 export default function SimulationsPanel({ open, onClose, selectedId, onSelect }) {
   const [sims, setSims] = useState([])
   const [newOpen, setNewOpen] = useState(false)
   const [confirmDel, setConfirmDel] = useState(null) // sim object
+  const [renameId, setRenameId] = useState(null)
+  const [renameVal, setRenameVal] = useState('')
 
   useEffect(() => {
     if (!open) return
@@ -54,6 +47,15 @@ export default function SimulationsPanel({ open, onClose, selectedId, onSelect }
       await deleteSimulation(id)
       if (selectedId === id) onSelect(null)
     } catch (e) { console.error(e) }
+  }
+
+  const startRename = (sim) => { setRenameId(sim.id); setRenameVal(sim.title) }
+  const cancelRename = () => { setRenameId(null); setRenameVal('') }
+  const saveRename = async () => {
+    const id = renameId, val = renameVal.trim()
+    if (!id || !val) { cancelRename(); return }
+    try { await renameSimulation(id, val) } catch (e) { console.error(e) }
+    cancelRename()
   }
 
   return createPortal(
@@ -112,16 +114,56 @@ export default function SimulationsPanel({ open, onClose, selectedId, onSelect }
                 border: `1px solid ${isActive ? 'rgba(37,99,235,0.4)' : 'rgba(255,255,255,0.06)'}`,
               }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: '#e6edf3',
-                                overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {s.title}
-                  </div>
+                  {renameId === s.id ? (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                      <input
+                        autoFocus
+                        value={renameVal}
+                        onChange={(e) => setRenameVal(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') saveRename()
+                          else if (e.key === 'Escape') cancelRename()
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                        style={{
+                          width: '100%', padding: '4px 8px', borderRadius: 5,
+                          background: '#161b22', border: '1px solid rgba(59,130,246,0.5)',
+                          color: '#e6edf3', fontSize: 13, fontWeight: 600, outline: 'none',
+                          boxSizing: 'border-box',
+                        }}
+                      />
+                    </div>
+                  ) : (
+                    <div style={{ fontSize: 13, fontWeight: 600, color: '#e6edf3',
+                                  overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {s.title}
+                    </div>
+                  )}
                   <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>
-                    {s.dates.length} day{s.dates.length !== 1 ? 's' : ''}
-                    {s.dates.length > 0 && <> · {fmtDate(s.dates[0])}
-                      {s.dates.length > 1 && <> – {fmtDate(s.dates[s.dates.length - 1])}</>}</>}
+                    {s.dates.length === 0
+                      ? 'No dates'
+                      : <>{s.dates.length} day{s.dates.length !== 1 ? 's' : ''}
+                          {' · '}{fmtDate(s.dates[0])}
+                          {s.dates.length > 1 && <> – {fmtDate(s.dates[s.dates.length - 1])}</>}</>}
                   </div>
                 </div>
+                {renameId === s.id ? (
+                  <>
+                    <button onClick={(e) => { e.stopPropagation(); saveRename() }} title="Save name"
+                            style={{ ...iconBtn, color: '#34d399' }}>
+                      <Check size={13} />
+                    </button>
+                    <button onClick={(e) => { e.stopPropagation(); cancelRename() }} title="Cancel"
+                            style={iconBtn}>
+                      <X size={13} />
+                    </button>
+                  </>
+                ) : (
+                  <button onClick={(e) => { e.stopPropagation(); startRename(s) }} title="Rename"
+                          style={iconBtn}>
+                    <Pencil size={13} />
+                  </button>
+                )}
                 <button onClick={() => handleDuplicate(s)} title="Duplicate" style={iconBtn}>
                   <Copy size={13} />
                 </button>
@@ -145,9 +187,8 @@ export default function SimulationsPanel({ open, onClose, selectedId, onSelect }
       {newOpen && (
         <NewSimulationModal
           onCancel={() => setNewOpen(false)}
-          onCreate={async ({ title, startYmd, days }) => {
+          onCreate={async ({ title, dates }) => {
             try {
-              const dates = datesFrom(startYmd, days)
               const id = await createSimulation({ title, dates })
               setNewOpen(false)
               onSelect(id)
@@ -195,14 +236,14 @@ export default function SimulationsPanel({ open, onClose, selectedId, onSelect }
 
 function NewSimulationModal({ onCancel, onCreate }) {
   const [title, setTitle] = useState('')
-  const [startYmd, setStartYmd] = useState(() => new Date().toISOString().slice(0, 10))
-  const [days, setDays] = useState(3)
+  const [range, setRange] = useState({ from: null, to: null })
   const [busy, setBusy] = useState(false)
 
   const submit = async () => {
     if (!title.trim()) return
     setBusy(true)
-    await onCreate({ title: title.trim(), startYmd, days })
+    const dates = expandRange(range) // [] when no dates picked — stand-only simulation
+    await onCreate({ title: title.trim(), dates })
     setBusy(false)
   }
 
@@ -213,7 +254,8 @@ function NewSimulationModal({ onCancel, onCreate }) {
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16,
     }}>
       <div onClick={(e) => e.stopPropagation()} style={{
-        width: 400, background: '#0f172a', border: '1px solid #1e293b',
+        width: 420, maxWidth: '100%', maxHeight: '90vh', overflowY: 'auto',
+        background: '#0f172a', border: '1px solid #1e293b',
         borderRadius: 10, padding: 20, color: '#e6edf3',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
@@ -225,17 +267,10 @@ function NewSimulationModal({ onCancel, onCreate }) {
         <input autoFocus value={title} onChange={e => setTitle(e.target.value)}
                placeholder="ივლისი სცენარი 1" style={inp} />
 
-        <label style={{ ...lbl, marginTop: 14 }}>Start date</label>
-        <input type="date" value={startYmd} onChange={e => setStartYmd(e.target.value)} style={inp} />
-
-        <label style={{ ...lbl, marginTop: 14 }}>Days (1–7)</label>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <input type="range" min="1" max="7" step="1" value={days}
-                 onChange={e => setDays(Number(e.target.value))}
-                 style={{ flex: 1 }} />
-          <span style={{ minWidth: 52, textAlign: 'right', fontSize: 13, fontWeight: 600, color: '#fff' }}>
-            {days} day{days !== 1 ? 's' : ''}
-          </span>
+        <label style={{ ...lbl, marginTop: 14 }}>Date range (optional)</label>
+        <DateRangeCalendar value={range} onChange={setRange} />
+        <div style={{ fontSize: 10, color: '#64748b', marginTop: 6 }}>
+          Click a start date, then an end date. Leave empty for a stand-only simulation.
         </div>
 
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 20 }}>

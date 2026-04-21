@@ -2,18 +2,19 @@ import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import {
   Database as DatabaseIcon, Plus, Edit3, Trash2, Search, ChevronDown, ChevronUp,
   Download, Loader2, X, AlertTriangle, CheckCircle2, Plane, Clock, Users,
-  Upload, RefreshCw, Filter, Calendar, BarChart3, Copy, Eye, MapPin,
+  Upload, RefreshCw, Filter, Calendar, BarChart3, Copy, Eye, MapPin, Link2, Save,
 } from 'lucide-react'
+import ConstraintsTab from './database/ConstraintsTab'
 import { Link } from 'react-router-dom'
 import { seedDatabase } from '../firebase/seed'
 import { db } from '../firebase/config'
 import {
-  collection, getDocs, addDoc, updateDoc, deleteDoc, doc,
+  collection, getDocs, addDoc, updateDoc, deleteDoc, doc, setDoc, serverTimestamp,
   onSnapshot, query, where, orderBy
 } from 'firebase/firestore'
 import {
   onSimulationsSnapshot, deleteSimulation, duplicateSimulation,
-  batchUpdateStandsConfig,
+  batchUpdateStandsConfig, renameSimulation,
 } from '../firebase/firestore'
 import { STANDS_CONFIG } from '../data/standsConfig'
 import PasswordModal from '../components/PasswordModal'
@@ -741,6 +742,45 @@ function StandsTab({ addToast }) {
   const [expanded, setExpanded] = useState(null)
   const [cfgPwOpen, setCfgPwOpen] = useState(false)
   const [cfgBusy, setCfgBusy] = useState(false)
+  const [addOpen, setAddOpen] = useState(false)
+  const [editId, setEditId] = useState(null)
+  const [editDraft, setEditDraft] = useState(null)
+  const [deleteSid, setDeleteSid] = useState(null)   // stand about to be deleted
+  const [deletePwOpen, setDeletePwOpen] = useState(false)
+
+  const startEdit = (s) => {
+    setEditId(s.id)
+    setEditDraft({
+      apron: s.apron || '',
+      categories: Array.isArray(s.categories) ? [...s.categories] : (s.category ? [s.category] : []),
+      hasPBB: !!s.hasPBB,
+    })
+  }
+  const cancelEdit = () => { setEditId(null); setEditDraft(null) }
+  const saveEdit = async () => {
+    if (!editId || !editDraft) return
+    try {
+      await updateDoc(doc(db, 'stands', editId), {
+        apron: editDraft.apron || '',
+        categories: editDraft.categories,
+        category: editDraft.categories[0] || 'C',
+        hasPBB: !!editDraft.hasPBB,
+      })
+      addToast(`Stand ${editId} updated`, 'success')
+      cancelEdit()
+    } catch (e) { addToast('Update failed: ' + e.message, 'error') }
+  }
+
+  const runDelete = async () => {
+    if (!deleteSid) return
+    const id = deleteSid.id
+    setDeletePwOpen(false)
+    setDeleteSid(null)
+    try {
+      await deleteDoc(doc(db, 'stands', id))
+      addToast(`Stand ${id} deleted`, 'success')
+    } catch (e) { addToast('Delete failed: ' + e.message, 'error') }
+  }
 
   const runConfigUpdate = async () => {
     setCfgPwOpen(false)
@@ -797,6 +837,13 @@ function StandsTab({ addToast }) {
       {/* Admin actions */}
       <div className="flex items-center justify-end mb-3 gap-2">
         <button
+          onClick={() => setAddOpen(v => !v)}
+          className="flex items-center gap-2 px-3 py-1.5 rounded bg-green-500/20 hover:bg-green-500/30 text-green-300 text-xs font-medium cursor-pointer border border-green-500/30"
+        >
+          <Plus size={12} />
+          {addOpen ? 'Close' : 'Add Stand'}
+        </button>
+        <button
           onClick={() => setCfgPwOpen(true)}
           disabled={cfgBusy}
           className="flex items-center gap-2 px-3 py-1.5 rounded bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 text-xs font-medium cursor-pointer border border-blue-500/30 disabled:opacity-50"
@@ -805,6 +852,15 @@ function StandsTab({ addToast }) {
           {cfgBusy ? 'Updating…' : 'Update Stands Config'}
         </button>
       </div>
+
+      {addOpen && (
+        <AddStandForm
+          existingIds={stands.map(s => s.id)}
+          onCancel={() => setAddOpen(false)}
+          onSaved={(id) => { setAddOpen(false); addToast(`Stand ${id} added`, 'success') }}
+          onError={(msg) => addToast(msg, 'error')}
+        />
+      )}
 
       {/* Counts */}
       <div className="text-sm text-slate-300 mb-4">
@@ -873,6 +929,7 @@ function StandsTab({ addToast }) {
                 <th className="px-4 py-3 text-left">PBB</th>
                 <th className="px-4 py-3 text-left">Status</th>
                 <th className="px-4 py-3 text-left">Current Flight</th>
+                <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -892,21 +949,61 @@ function StandsTab({ addToast }) {
                         </button>
                       </td>
                       <td className="px-4 py-3 text-white font-semibold font-mono">{s.id}</td>
-                      <td className="px-4 py-3 text-slate-300">{s.apron || '-'}</td>
-                      <td className="px-4 py-3">
-                        <div className="flex gap-1 flex-wrap">
-                          {cats.map(c => {
-                            const cc = c.toString().toUpperCase()
-                            return (
-                              <span key={c} className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${classColors[cc] || 'bg-slate-700 text-slate-300'}`}>{cc}</span>
-                            )
-                          })}
-                          {cats.length === 0 && <span className="text-slate-500">-</span>}
-                        </div>
-                      </td>
-                      <td className="px-4 py-3">
-                        {s.hasPBB ? <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-500/20 text-sky-400">PBB</span> : <span className="text-slate-500">-</span>}
-                      </td>
+                      {editId === s.id ? (
+                        <>
+                          <td className="px-4 py-3">
+                            <select value={editDraft.apron} onChange={e => setEditDraft({...editDraft, apron: e.target.value})}
+                                    className="bg-slate-800 border border-slate-700 text-white rounded px-2 py-1 text-xs outline-none">
+                              <option value="">—</option>
+                              <option value="1">1</option>
+                              <option value="3">3</option>
+                              <option value="4">4</option>
+                            </select>
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="flex gap-1 flex-wrap">
+                              {['B','C','D','E','F'].map(c => {
+                                const on = editDraft.categories.includes(c)
+                                return (
+                                  <button key={c} onClick={() => {
+                                    const next = on ? editDraft.categories.filter(x => x !== c) : [...editDraft.categories, c]
+                                    setEditDraft({...editDraft, categories: next})
+                                  }}
+                                    className={`px-1.5 py-0.5 rounded text-[10px] font-semibold cursor-pointer ${
+                                      on ? (classColors[c] || 'bg-sky-500/20 text-sky-300') : 'bg-slate-800 text-slate-500 border border-slate-700'
+                                    }`}>{c}</button>
+                                )
+                              })}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3">
+                            <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                              <input type="checkbox" checked={editDraft.hasPBB}
+                                     onChange={e => setEditDraft({...editDraft, hasPBB: e.target.checked})}
+                                     className="accent-sky-500" />
+                              <span className="text-[10px] text-slate-300">PBB</span>
+                            </label>
+                          </td>
+                        </>
+                      ) : (
+                        <>
+                          <td className="px-4 py-3 text-slate-300">{s.apron || '-'}</td>
+                          <td className="px-4 py-3">
+                            <div className="flex gap-1 flex-wrap">
+                              {cats.map(c => {
+                                const cc = c.toString().toUpperCase()
+                                return (
+                                  <span key={c} className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${classColors[cc] || 'bg-slate-700 text-slate-300'}`}>{cc}</span>
+                                )
+                              })}
+                              {cats.length === 0 && <span className="text-slate-500">-</span>}
+                            </div>
+                          </td>
+                          <td className="px-4 py-3">
+                            {s.hasPBB ? <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-sky-500/20 text-sky-400">PBB</span> : <span className="text-slate-500">-</span>}
+                          </td>
+                        </>
+                      )}
                       <td className="px-4 py-3">
                         <span className={`px-2 py-0.5 rounded text-xs font-medium capitalize ${statusColors[status] || 'bg-slate-700 text-slate-300'}`}>
                           {status}
@@ -915,10 +1012,37 @@ function StandsTab({ addToast }) {
                       <td className="px-4 py-3 text-slate-300 font-mono text-xs">
                         {s.flight?.flightNo || s.currentFlight || '-'}
                       </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center justify-end gap-1">
+                          {editId === s.id ? (
+                            <>
+                              <button onClick={saveEdit} title="Save"
+                                      className="p-1.5 rounded bg-green-500/20 hover:bg-green-500/30 text-green-300 cursor-pointer">
+                                <Save size={12} />
+                              </button>
+                              <button onClick={cancelEdit} title="Cancel"
+                                      className="p-1.5 rounded bg-slate-700/40 hover:bg-slate-700/60 text-slate-300 cursor-pointer">
+                                <X size={12} />
+                              </button>
+                            </>
+                          ) : (
+                            <>
+                              <button onClick={() => startEdit(s)} title="Edit"
+                                      className="p-1.5 rounded bg-slate-700/40 hover:bg-slate-700/60 text-slate-300 cursor-pointer">
+                                <Edit3 size={12} />
+                              </button>
+                              <button onClick={() => setDeleteSid(s)} title="Delete"
+                                      className="p-1.5 rounded bg-red-500/15 hover:bg-red-500/25 text-red-400 cursor-pointer">
+                                <Trash2 size={12} />
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </td>
                     </tr>
                     {isExpanded && (
                       <tr key={s.id + '-exp'}>
-                        <td colSpan={7} className="px-6 py-4 bg-slate-900/50">
+                        <td colSpan={8} className="px-6 py-4 bg-slate-900/50">
                           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs">
                             <div>
                               <span className="text-slate-500">Position X</span>
@@ -976,7 +1100,122 @@ function StandsTab({ addToast }) {
           onCancel={() => setCfgPwOpen(false)}
         />
       )}
+
+      {/* Delete confirmation */}
+      {deleteSid && !deletePwOpen && (
+        <ConfirmDialog
+          open={true}
+          onClose={() => setDeleteSid(null)}
+          onConfirm={() => setDeletePwOpen(true)}
+          message={`This will permanently delete Stand ${deleteSid.id} and all its assignment history. Continue?`}
+        />
+      )}
+      {deletePwOpen && (
+        <PasswordModal
+          mode="unlock"
+          onSubmit={runDelete}
+          onCancel={() => { setDeletePwOpen(false); setDeleteSid(null) }}
+        />
+      )}
     </div>
+  )
+}
+
+function AddStandForm({ existingIds, onCancel, onSaved, onError }) {
+  const [id, setId] = useState('')
+  const [apron, setApron] = useState('')
+  const [categories, setCategories] = useState(['C'])
+  const [hasPBB, setHasPBB] = useState(false)
+  const [busy, setBusy] = useState(false)
+
+  const toggleCat = (c) => {
+    setCategories(prev => prev.includes(c) ? prev.filter(x => x !== c) : [...prev, c])
+  }
+
+  const submit = async (e) => {
+    e.preventDefault()
+    const sid = id.trim()
+    if (!sid) return onError?.('Stand ID is required')
+    if (existingIds.includes(sid)) return onError?.(`Stand ${sid} already exists`)
+    if (categories.length === 0) return onError?.('Pick at least one category')
+    setBusy(true)
+    try {
+      // Use setDoc with stand id as doc id so it matches existing runtime expectations
+      await setDoc(doc(db, 'stands', sid), {
+        id: sid,
+        name: sid,
+        apron: apron || '',
+        categories,
+        category: categories[0] || 'C',
+        hasPBB: !!hasPBB,
+        status: 'free',
+        flight: null,
+        assignments: [],
+        x: 50, y: 50,
+        createdAt: serverTimestamp(),
+      })
+      onSaved?.(sid)
+    } catch (e) {
+      onError?.('Failed to add stand: ' + e.message)
+    } finally { setBusy(false) }
+  }
+
+  return (
+    <form onSubmit={submit}
+          className="mb-4 bg-slate-900/60 border border-slate-700/50 rounded-lg p-4">
+      <div className="text-sm font-semibold text-white mb-3">Add New Stand</div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+        <div>
+          <label className="text-xs text-slate-400">Stand ID</label>
+          <input autoFocus value={id} onChange={e => setId(e.target.value)}
+                 placeholder="e.g. 123"
+                 className="w-full mt-1 bg-slate-800 border border-slate-700 text-white rounded px-3 py-2 text-sm outline-none focus:border-blue-500/60" />
+        </div>
+        <div>
+          <label className="text-xs text-slate-400">Apron</label>
+          <select value={apron} onChange={e => setApron(e.target.value)}
+                  className="w-full mt-1 bg-slate-800 border border-slate-700 text-white rounded px-3 py-2 text-sm outline-none focus:border-blue-500/60">
+            <option value="">—</option>
+            <option value="1">1</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+        <div>
+          <label className="text-xs text-slate-400">Options</label>
+          <label className="flex items-center gap-2 mt-2 cursor-pointer">
+            <input type="checkbox" checked={hasPBB} onChange={e => setHasPBB(e.target.checked)}
+                   className="accent-sky-500" />
+            <span className="text-sm text-slate-200">Has PBB</span>
+          </label>
+        </div>
+      </div>
+      <div>
+        <label className="text-xs text-slate-400">Categories</label>
+        <div className="flex gap-1.5 mt-1">
+          {['B','C','D','E','F'].map(c => {
+            const on = categories.includes(c)
+            return (
+              <button key={c} type="button" onClick={() => toggleCat(c)}
+                className={`px-3 py-1 rounded text-sm font-semibold cursor-pointer transition-colors ${
+                  on ? 'bg-sky-500/25 text-sky-200 border border-sky-500/40'
+                     : 'bg-slate-800 text-slate-500 border border-slate-700'
+                }`}>{c}</button>
+            )
+          })}
+        </div>
+      </div>
+      <div className="mt-4 flex items-center justify-end gap-2">
+        <button type="button" onClick={onCancel}
+                className="px-3 py-1.5 rounded bg-slate-700/40 hover:bg-slate-700/60 text-slate-300 text-xs cursor-pointer">
+          Cancel
+        </button>
+        <button type="submit" disabled={busy}
+                className="px-4 py-1.5 rounded bg-green-500/25 hover:bg-green-500/35 text-green-200 text-xs font-semibold cursor-pointer border border-green-500/40 disabled:opacity-50">
+          {busy ? 'Saving…' : 'Add Stand to Database'}
+        </button>
+      </div>
+    </form>
   )
 }
 
@@ -1146,6 +1385,18 @@ function SimulationsTab({ addToast }) {
   const [sims, setSims] = useState([])
   const [loading, setLoading] = useState(true)
   const [confirmDel, setConfirmDel] = useState(null)
+  const [renameId, setRenameId] = useState(null)
+  const [renameVal, setRenameVal] = useState('')
+
+  const startRename = (sim) => { setRenameId(sim.id); setRenameVal(sim.title) }
+  const cancelRename = () => { setRenameId(null); setRenameVal('') }
+  const saveRename = async () => {
+    const id = renameId, val = renameVal.trim()
+    if (!id || !val) { cancelRename(); return }
+    try { await renameSimulation(id, val); addToast('Simulation renamed', 'success') }
+    catch (e) { addToast('Rename failed', 'error') }
+    cancelRename()
+  }
 
   useEffect(() => {
     const unsub = onSimulationsSnapshot((list) => {
@@ -1237,30 +1488,62 @@ function SimulationsTab({ addToast }) {
                   : from && to ? `${fmtDateShort(from)} – ${fmtDateShort(to)}` : '—'
                 return (
                   <tr key={s.id} className="border-b border-slate-700/20 hover:bg-slate-800/30">
-                    <td className="px-4 py-2 text-white font-medium">{s.title}</td>
+                    <td className="px-4 py-2 text-white font-medium">
+                      {renameId === s.id ? (
+                        <input
+                          autoFocus
+                          value={renameVal}
+                          onChange={(e) => setRenameVal(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter') saveRename()
+                            else if (e.key === 'Escape') cancelRename()
+                          }}
+                          className="bg-slate-800 border border-blue-500/50 rounded px-2 py-1 text-sm text-white outline-none w-full"
+                        />
+                      ) : s.title}
+                    </td>
                     <td className="px-4 py-2 text-slate-300 font-mono text-xs">{range}</td>
                     <td className="px-4 py-2 text-slate-400">{s.dates?.length || 0}</td>
                     <td className="px-4 py-2 text-slate-400 text-xs">{fmtCreated(s.createdAt)}</td>
                     <td className="px-4 py-2">
                       <div className="flex items-center justify-end gap-1.5">
-                        <button onClick={() => handleOpen(s, '/map')}
-                                className="flex items-center gap-1 px-2.5 py-1 rounded bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 text-xs font-medium cursor-pointer border border-blue-500/30">
-                          <MapPin size={12} /> Open in Map
-                        </button>
-                        <button onClick={() => handleOpen(s, '/visual')}
-                                className="flex items-center gap-1 px-2.5 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-medium cursor-pointer border border-sky-500/30">
-                          <Eye size={12} /> Analytics
-                        </button>
-                        <button onClick={() => handleDuplicate(s)}
-                                title="Duplicate"
-                                className="p-1.5 rounded bg-slate-700/40 hover:bg-slate-700/60 text-slate-300 cursor-pointer">
-                          <Copy size={12} />
-                        </button>
-                        <button onClick={() => setConfirmDel(s)}
-                                title="Delete"
-                                className="p-1.5 rounded bg-red-500/15 hover:bg-red-500/25 text-red-400 cursor-pointer">
-                          <Trash2 size={12} />
-                        </button>
+                        {renameId === s.id ? (
+                          <>
+                            <button onClick={saveRename} title="Save name"
+                                    className="p-1.5 rounded bg-green-500/20 hover:bg-green-500/30 text-green-300 cursor-pointer">
+                              <CheckCircle2 size={12} />
+                            </button>
+                            <button onClick={cancelRename} title="Cancel"
+                                    className="p-1.5 rounded bg-slate-700/40 hover:bg-slate-700/60 text-slate-300 cursor-pointer">
+                              <X size={12} />
+                            </button>
+                          </>
+                        ) : (
+                          <>
+                            <button onClick={() => startRename(s)} title="Rename"
+                                    className="p-1.5 rounded bg-slate-700/40 hover:bg-slate-700/60 text-slate-300 cursor-pointer">
+                              <Edit3 size={12} />
+                            </button>
+                            <button onClick={() => handleOpen(s, '/map')}
+                                    className="flex items-center gap-1 px-2.5 py-1 rounded bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 text-xs font-medium cursor-pointer border border-blue-500/30">
+                              <MapPin size={12} /> Open in Map
+                            </button>
+                            <button onClick={() => handleOpen(s, '/visual')}
+                                    className="flex items-center gap-1 px-2.5 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 text-xs font-medium cursor-pointer border border-sky-500/30">
+                              <Eye size={12} /> Analytics
+                            </button>
+                            <button onClick={() => handleDuplicate(s)}
+                                    title="Duplicate"
+                                    className="p-1.5 rounded bg-slate-700/40 hover:bg-slate-700/60 text-slate-300 cursor-pointer">
+                              <Copy size={12} />
+                            </button>
+                            <button onClick={() => setConfirmDel(s)}
+                                    title="Delete"
+                                    className="p-1.5 rounded bg-red-500/15 hover:bg-red-500/25 text-red-400 cursor-pointer">
+                              <Trash2 size={12} />
+                            </button>
+                          </>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -1288,6 +1571,7 @@ const TABS = [
   { id: 'airlines', label: 'Airlines & Flights', icon: Plane },
   { id: 'aircraft', label: 'Aircraft Types', icon: Plane },
   { id: 'stands', label: 'Stands', icon: DatabaseIcon },
+  { id: 'constraints', label: 'Constraints', icon: Link2 },
   { id: 'simulations', label: 'Simulations', icon: BarChart3 },
   { id: 'history', label: 'History', icon: Clock },
 ]
@@ -1446,6 +1730,7 @@ export default function Database() {
       {activeTab === 'airlines' && <AirlinesFlightsTab addToast={addToast} />}
       {activeTab === 'aircraft' && <AircraftTypesTab addToast={addToast} />}
       {activeTab === 'stands' && <StandsTab addToast={addToast} />}
+      {activeTab === 'constraints' && <ConstraintsTab />}
       {activeTab === 'simulations' && <SimulationsTab addToast={addToast} />}
       {activeTab === 'history' && <DailyHistoryTab addToast={addToast} />}
     </div>

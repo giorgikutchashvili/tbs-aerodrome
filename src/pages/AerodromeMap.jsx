@@ -49,7 +49,12 @@ const CAT_COLOR = { B:'#60a5fa', C:'#34d399', D:'#fbbf24', E:'#f87171', F:'#c084
 
 function statusCounts(list) {
   const c = { free:0, occupied:0, scheduled:0, blocked:0, violation:0 }
-  list.forEach(s => { c[s.status]++ }); return c
+  list.forEach(s => {
+    // blocked_linked counts as Occupied (same physical presence), not Blocked
+    const eff = s.status === 'blocked_linked' ? 'occupied' : s.status
+    if (c[eff] !== undefined) c[eff]++
+  })
+  return c
 }
 
 // ═══════════════════════════════════════════════════════════

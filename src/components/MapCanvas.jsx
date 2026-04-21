@@ -7,18 +7,18 @@ export const STATUS_COLOR = {
   free:'rgba(34,197,94,0.85)', occupied:'rgba(239,68,68,0.85)',
   scheduled:'rgba(234,179,8,0.85)', blocked:'rgba(107,114,128,0.85)',
   violation:'rgba(249,115,22,0.85)',
-  blocked_linked:'rgba(71,85,105,0.85)',
+  blocked_linked:'rgba(239,68,68,0.85)', // visually = occupied; chain icon is the differentiator
 }
 export const STATUS_BORDER = {
   free:'rgba(34,197,94,0.6)', occupied:'rgba(239,68,68,0.6)',
   scheduled:'rgba(234,179,8,0.6)', blocked:'rgba(107,114,128,0.6)',
   violation:'rgba(249,115,22,0.6)',
-  blocked_linked:'rgba(71,85,105,0.6)',
+  blocked_linked:'rgba(239,68,68,0.6)',
 }
 export const STATUS_LABEL = {
   free:'Free', occupied:'Occupied', scheduled:'Scheduled',
   blocked:'Blocked', violation:'Violation',
-  blocked_linked:'Linked block',
+  blocked_linked:'Occupied (Linked)',
 }
 export const CAT_COLOR = {
   B:'#60a5fa', C:'#34d399', D:'#fbbf24', E:'#f87171', F:'#c084fc',
@@ -231,7 +231,7 @@ function StandBox({
   const isLinkedBlocked = stand.status === 'blocked_linked'
   const linkedFrom = stand.blockedBy || stand.flight?.linkedFrom
   const tooltip = isLinkedBlocked && linkedFrom
-    ? `Blocked by Stand ${linkedFrom} — auto-releases when ${linkedFrom} is free`
+    ? `Occupied — blocked by Stand ${linkedFrom} (auto-releases when ${linkedFrom} is free)`
     : undefined
 
   return (

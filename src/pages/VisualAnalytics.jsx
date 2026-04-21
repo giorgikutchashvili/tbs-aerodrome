@@ -235,7 +235,10 @@ export default function VisualAnalytics() {
   // ── Counts ──
   const counts = useMemo(() => {
     const c = { free: 0, occupied: 0, scheduled: 0, blocked: 0, violation: 0 }
-    effectiveStands.forEach(s => { if (c[s.status] !== undefined) c[s.status]++ })
+    effectiveStands.forEach(s => {
+      const eff = s.status === 'blocked_linked' ? 'occupied' : s.status
+      if (c[eff] !== undefined) c[eff]++
+    })
     return c
   }, [effectiveStands])
 
@@ -245,7 +248,7 @@ export default function VisualAnalytics() {
     effectiveStands.forEach(s => {
       const cats = s.categories || [s.category || 'C']
       cats.forEach(c => { if (totals[c] != null) totals[c]++ })
-      if (['occupied', 'violation', 'scheduled'].includes(s.status)) {
+      if (['occupied', 'violation', 'scheduled', 'blocked_linked'].includes(s.status)) {
         const ac = s.flight?.aircraftCategory || cats[0] || 'C'
         if (occ[ac] != null) occ[ac]++
       }
@@ -480,13 +483,35 @@ export default function VisualAnalytics() {
           </div>
         ))}
         <div style={{ width: 1, height: 14, background: 'rgba(255,255,255,0.1)' }} />
-        <span style={{ color: '#64748b', fontSize: 10, textTransform: 'uppercase', letterSpacing: 0.5 }}>Category</span>
-        {catBreakdown.map(c => (
-          <span key={c.k} style={{ fontSize: 11 }}>
-            <b style={{ color: CAT_COLOR[c.k] }}>{c.k}</b>
-            <span style={{ color: '#94a3b8', marginLeft: 2 }}>({c.occ}/{c.total})</span>
-          </span>
-        ))}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+          {catBreakdown.map(c => {
+            const color = CAT_COLOR[c.k] || '#94a3b8'
+            const pct = c.total > 0 ? (c.occ / c.total) * 100 : 0
+            return (
+              <div key={c.k} title={`Class ${c.k} — ${c.occ}/${c.total} occupied`} style={{
+                display: 'flex', alignItems: 'center', gap: 4,
+                padding: '2px 6px', borderRadius: 5,
+                background: `${color}11`,
+                border: `1px solid ${color}44`,
+                minWidth: 58,
+              }}>
+                <span style={{ color, fontWeight: 700, fontSize: 11 }}>{c.k}</span>
+                <span style={{ color: '#e6edf3', fontSize: 10, fontFamily: 'monospace', whiteSpace: 'nowrap' }}>
+                  {c.occ}/{c.total}
+                </span>
+                <div style={{
+                  flex: 1, minWidth: 22, height: 3, borderRadius: 2,
+                  background: 'rgba(255,255,255,0.08)', overflow: 'hidden',
+                }}>
+                  <div style={{
+                    width: `${pct}%`, height: '100%',
+                    background: color, transition: 'width 0.3s ease',
+                  }} />
+                </div>
+              </div>
+            )
+          })}
+        </div>
 
         {/* Right-side controls: sliders + edit/lock + fullscreen (sim moves to slim bar below) */}
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
